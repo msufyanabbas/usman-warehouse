@@ -1,0 +1,46 @@
+{
+  "expo": {
+    "name": "StockFlow - Smart Life",
+    "slug": "smartlife-warehouse",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/smartlife.png",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/smartlife.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0a0b0e"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.msufyanabbas.smartlifewarehouse",
+      "buildNumber": "1",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/smartlife.png",
+        "backgroundColor": "#0a0b0e"
+      },
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false,
+      "package": "com.msufyanabbas.smartlifewarehouse",
+      "versionCode": 1
+    },
+    "web": {
+      "favicon": "./assets/smartlife.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "be5fd7b7-b7d1-4a2c-b827-677779dbbd45"
+      }
+    },
+    "plugins": [
+      "expo-font",
+      "@react-native-community/datetimepicker"
+    ]
+  }
+}

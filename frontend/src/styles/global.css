@@ -1,0 +1,710 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Smart Life brand ─────────────────────────────────────────────────────
+   Dark-first and editorial: near-black navy grounds, purple→magenta→cyan
+   gradient off the S mark, and saturated status colours to match. The
+   gradient is the brand's one loud gesture — it belongs on primary actions,
+   headings and the document title bar, and nowhere else.                    */
+:root {
+  /* Brand */
+  --brand-primary: #6b2fd9;
+  --brand-secondary: #00c2ff;
+  --brand-gradient: linear-gradient(135deg, #6b2fd9 0%, #c44fd8 50%, #00c2ff 100%);
+  /* The same ramp darkened for gradient-clipped *text*. The cyan end of the
+     gradient above sits at roughly 2:1 on a light background, so headings on
+     white paper or in light mode would fade out mid-word. */
+  --brand-gradient-ink: linear-gradient(135deg, #6b2fd9 0%, #a63fd0 50%, #0077a8 100%);
+
+  /* Surfaces */
+  --bg: #0a0b14;
+  --bg-2: #111220;
+  --bg-3: #1a1b2e;
+  --bg-4: #22233a;
+
+  /* Text */
+  --text: #f0f0ff;
+  --text-2: #a0a3c4;
+  --text-3: #5a5d7a;
+
+  /* Accent */
+  --accent: #7b3fe4;
+  --accent-dim: rgba(123,63,228,0.15);
+  --accent-hover: #8f56f0;
+
+  /* Status — saturated, per the brand's "neon" moodboard */
+  --green: #00e5a0;
+  --green-dim: rgba(0,229,160,0.12);
+  --yellow: #ffb800;
+  --yellow-dim: rgba(255,184,0,0.12);
+  --red: #ff4444;
+  --red-dim: rgba(255,68,68,0.12);
+  --purple: #b44fff;
+  --purple-dim: rgba(180,79,255,0.12);
+  --blue: #00c2ff;
+  --blue-dim: rgba(0,194,255,0.12);
+
+  /* Lines */
+  --border: rgba(123,63,228,0.2);
+  --border-light: rgba(255,255,255,0.06);
+
+  --radius: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.04);
+
+  /* Syne stays the display voice — it is the editorial half of the brand.
+     Inter carries everything else. */
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --sidebar-w: 240px;
+}
+
+html, body, #root {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.6;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Reused wherever the wordmark or a heading carries the brand gradient. */
+.brand-gradient-text {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-2); }
+::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-3); }
+
+/* Base elements */
+button { font-family: var(--font-body); cursor: pointer; border: none; outline: none; }
+input, select, textarea { font-family: var(--font-body); }
+a { text-decoration: none; color: inherit; }
+
+/* Layout */
+.app-shell { display: flex; height: 100vh; overflow: hidden; }
+
+.sidebar {
+  width: var(--sidebar-w);
+  min-width: var(--sidebar-w);
+  background: var(--bg-2);
+  background-image: linear-gradient(
+    180deg,
+    rgba(123,63,228,0.05) 0%,
+    transparent 50%,
+    rgba(0,194,255,0.03) 100%
+  );
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  z-index: 10;
+}
+
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.page { padding: 32px; flex: 1; }
+.page-header {
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+/* Plain bold, body font, no gradient. A gradient reads as decoration on a
+   heading you are meant to scan past, and it costs legibility for nothing. The
+   brand gradient stays where it earns its keep: the wordmark, primary actions
+   and the document title bar. */
+.page-header h1 {
+  font-family: var(--font-body);
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+  margin: 0 0 4px;
+}
+.page-header p { color: var(--text-3); font-size: 13px; margin: 0; }
+
+/* Belt and braces: no heading anywhere inherits a gradient fill. */
+h1 { background: none; -webkit-text-fill-color: currentColor; }
+
+/* Cards */
+.card {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+.stat-card {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+}
+/* Gradient hairline along the top edge — the brand's signature on every tile. */
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--brand-gradient);
+}
+.stat-card .icon-wrap {
+  width: 44px; height: 44px;
+  border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.stat-card .value { font-family: var(--font-display); font-size: 26px; font-weight: 700; line-height: 1; }
+.stat-card .label { font-size: 12px; color: var(--text-2); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* Grid */
+.grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+/* Table */
+.table-wrap {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+table { width: 100%; border-collapse: collapse; }
+thead th {
+  background: var(--bg-3);
+  padding: 11px 16px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--border);
+}
+tbody tr { border-bottom: 1px solid var(--border-light); transition: background 0.15s; }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: rgba(123,63,228,0.05); }
+tbody td { padding: 12px 16px; color: var(--text); font-size: 13px; vertical-align: middle; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 18px; border-radius: var(--radius);
+  font-size: 13px; font-weight: 500;
+  transition: all 0.2s ease; white-space: nowrap;
+}
+.btn-primary {
+  background: var(--brand-gradient);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 15px rgba(123,63,228,0.4);
+}
+.btn-primary:hover {
+  box-shadow: 0 6px 20px rgba(123,63,228,0.6);
+  transform: translateY(-1px);
+}
+.btn-ghost { background: transparent; color: var(--text-2); border: 1px solid var(--border); }
+.btn-ghost:hover { background: var(--bg-3); color: var(--text); border-color: var(--border-light); }
+.btn-danger { background: var(--red-dim); color: var(--red); border: 1px solid rgba(239,68,68,0.2); }
+.btn-danger:hover { background: var(--red); color: #fff; }
+.btn-success { background: var(--green-dim); color: var(--green); border: 1px solid rgba(34,197,94,0.2); }
+.btn-success:hover { background: var(--green); color: #fff; }
+.btn-sm { padding: 6px 12px; font-size: 12px; border-radius: 8px; }
+.btn-icon { padding: 8px; border-radius: var(--radius); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none !important; }
+
+/* Badges */
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 9px; border-radius: 6px;
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em;
+  border: 1px solid transparent;
+}
+.badge-green { background: var(--green-dim); color: var(--green); border-color: rgba(0,229,160,0.2); }
+.badge-yellow { background: var(--yellow-dim); color: var(--yellow); border-color: rgba(255,184,0,0.2); }
+.badge-red { background: var(--red-dim); color: var(--red); border-color: rgba(255,68,68,0.2); }
+.badge-blue { background: var(--blue-dim); color: var(--blue); border-color: rgba(0,194,255,0.2); }
+.badge-purple { background: var(--purple-dim); color: var(--purple); border-color: rgba(180,79,255,0.2); }
+.badge-gray { background: rgba(255,255,255,0.05); color: var(--text-3); border-color: var(--border-light); }
+
+/* Form elements */
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-label { font-size: 12px; font-weight: 500; color: var(--text-2); }
+.form-input {
+  background: var(--bg-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 9px 12px;
+  color: var(--text);
+  font-size: 13px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+}
+.form-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(123,63,228,0.15);
+}
+.form-input::placeholder { color: var(--text-3); }
+select.form-input option { background: var(--bg-4); }
+
+/* Modal */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000; padding: 24px;
+  animation: fadeIn 0.15s ease;
+}
+.modal {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  width: 100%; max-width: 520px;
+  max-height: 90vh;
+  display: flex; flex-direction: column;
+  animation: slideUp 0.2s ease;
+  box-shadow: 0 25px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(123,63,228,0.1);
+}
+.modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 24px; border-bottom: 1px solid var(--border);
+  background: var(--bg-3);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  flex-shrink: 0;
+}
+.modal-header h2 { font-family: var(--font-display); font-size: 16px; font-weight: 700; }
+.modal-body { padding: 24px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto; }
+.modal-footer {
+  padding: 16px 24px; border-top: 1px solid var(--border);
+  display: flex; gap: 10px; justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+/* Topbar */
+.topbar {
+  height: 56px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 32px; background: var(--bg); flex-shrink: 0;
+}
+
+/* Misc */
+.flex { display: flex; }
+.flex-col { display: flex; flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-2 { gap: 8px; }
+.gap-3 { gap: 12px; }
+.gap-4 { gap: 16px; }
+.mt-4 { margin-top: 16px; }
+.mt-6 { margin-top: 24px; }
+.text-sm { font-size: 12px; }
+.text-muted { color: var(--text-2); }
+.text-dim { color: var(--text-3); }
+.font-display { font-family: var(--font-display); }
+.w-full { width: 100%; }
+.empty-state {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 60px 24px; color: var(--text-3); gap: 12px; text-align: center;
+}
+.empty-state svg { opacity: 0.3; }
+
+.search-bar {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--bg-4); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 8px 12px;
+  color: var(--text-2);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.search-bar:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(123,63,228,0.1);
+}
+.search-bar input { background: transparent; border: none; outline: none; color: var(--text); font-size: 13px; width: 220px; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+/* Sidebar nav */
+/* Section heading above each group of links. */
+.sidebar-section-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 16px 16px 6px;
+}
+
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  border-radius: var(--radius);
+  color: var(--text-2);
+  font-size: 13px; font-weight: 500; letter-spacing: 0.01em;
+  transition: all 0.15s; cursor: pointer;
+  text-decoration: none;
+  /* The active item runs to the sidebar's edge while the rest are inset. The
+     margin it drops is added back as padding so the icons stay in one column
+     and nothing shifts as the selection moves. */
+  border-left: 2px solid transparent;
+  margin: 2px 8px;
+  padding: 9px 16px 9px 17px;
+}
+.nav-item:hover:not(.active) { background: rgba(255,255,255,0.04); color: var(--text); }
+.nav-item.active {
+  background: var(--accent-dim);
+  color: var(--accent);
+  border-left-color: var(--accent);
+  border-radius: 0 8px 8px 0;
+  font-weight: 600;
+  margin-left: 0;
+  padding-left: 25px;
+}
+[data-theme="light"] .nav-item:hover:not(.active) { background: rgba(107,47,217,0.06); }
+.nav-item .badge-count {
+  margin-left: auto; background: var(--red);
+  color: #fff; font-size: 10px; font-weight: 700;
+  padding: 1px 6px; border-radius: 99px;
+}
+
+/* Progress bar */
+.progress-bar { height: 6px; background: var(--bg-4); border-radius: 99px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 99px; transition: width 0.3s; }
+
+/* The five-across row folds a step earlier than the four — its cards carry a
+   subtitle line, and five of them are already tight before the four-up is. */
+@media (max-width: 1440px) { .grid-5 { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 1100px) { .grid-4, .grid-5 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 768px) { .grid-4, .grid-5, .grid-3, .grid-2 { grid-template-columns: 1fr; } .page { padding: 20px; } }
+
+/* ── Light Mode ─────────────────────────────────────────────────────────── */
+/* Same brand, lit from the other side: a faint purple-tinted paper rather than
+   plain grey. The status colours are deliberately *not* the dark theme's neons —
+   #00e5a0 on near-white is unreadable — so each is dropped to a shade that holds
+   contrast while staying the same hue. */
+[data-theme="light"] {
+  --bg: #f8f7ff;
+  --bg-2: #ffffff;
+  --bg-3: #f0eeff;
+  --bg-4: #e8e4ff;
+  --border: rgba(107,47,217,0.15);
+  --border-light: rgba(107,47,217,0.08);
+  --text: #1a1033;
+  --text-2: #4a4070;
+  --text-3: #8a82a8;
+  --accent: #6b2fd9;
+  --accent-dim: rgba(107,47,217,0.1);
+  --accent-hover: #5a25bd;
+  --green: #00996b;
+  --green-dim: rgba(0,153,107,0.1);
+  --yellow: #b87400;
+  --yellow-dim: rgba(184,116,0,0.1);
+  --red: #d92020;
+  --red-dim: rgba(217,32,32,0.1);
+  --purple: #8b2fd9;
+  --purple-dim: rgba(139,47,217,0.1);
+  --blue: #0077a8;
+  --blue-dim: rgba(0,119,168,0.1);
+  --shadow: 0 4px 24px rgba(26,16,51,0.08);
+}
+
+[data-theme="light"] html,
+[data-theme="light"] body,
+[data-theme="light"] #root {
+  background: var(--bg);
+  color: var(--text);
+}
+
+[data-theme="light"] .sidebar {
+  background: var(--bg-2);
+  border-right-color: var(--border);
+}
+
+[data-theme="light"] .modal-backdrop { background: rgba(26,16,51,0.3); }
+[data-theme="light"] .modal {
+  background: var(--bg-2);
+  box-shadow: 0 25px 80px rgba(26,16,51,0.15), 0 0 0 1px rgba(107,47,217,0.08);
+}
+[data-theme="light"] .form-input { background: var(--bg-3); color: var(--text); }
+[data-theme="light"] .form-input:focus { background: var(--bg-2); box-shadow: 0 0 0 3px rgba(107,47,217,0.12); }
+[data-theme="light"] table thead th { background: var(--bg-3); }
+[data-theme="light"] tbody tr:hover { background: rgba(107,47,217,0.04); }
+[data-theme="light"] .search-bar { background: var(--bg-2); }
+[data-theme="light"] .search-bar:focus-within { box-shadow: 0 0 0 3px rgba(107,47,217,0.1); }
+[data-theme="light"] .nav-item.active { background: var(--accent-dim); }
+[data-theme="light"] .btn-ghost { border-color: var(--border); color: var(--text-2); }
+[data-theme="light"] .btn-ghost:hover { background: var(--bg-3); }
+[data-theme="light"] .badge-gray { background: rgba(26,16,51,0.05); color: var(--text-3); }
+/* `background-image` rather than the `background` shorthand, which would reset
+   `background-clip` back to border-box and paint over the glyphs. */
+[data-theme="light"] .brand-gradient-text { background-image: var(--brand-gradient-ink); }
+[data-theme="light"] .card { box-shadow: 0 2px 12px rgba(26,16,51,0.06); }
+[data-theme="light"] .sidebar {
+  background-image: linear-gradient(
+    180deg,
+    rgba(107,47,217,0.04) 0%,
+    transparent 50%,
+    rgba(0,194,255,0.03) 100%
+  );
+}
+
+/* ── Theme Toggle ────────────────────────────────────────────────────────── */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  padding: 3px;
+}
+
+.theme-toggle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 99px;
+  border: none;
+  background: transparent;
+  color: var(--text-3);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-size: 13px;
+}
+
+.theme-toggle-btn:hover { color: var(--text); background: var(--bg-4); }
+.theme-toggle-btn.active { background: var(--bg-2); color: var(--accent); box-shadow: 0 1px 4px rgba(0,0,0,0.15); }
+
+/* ── Printable documents ─────────────────────────────────────────────────── */
+/* Documents render as white paper in both themes so the screen matches print. */
+.doc-paper {
+  background: #ffffff;
+  color: #111827;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 30px 34px 24px;
+  border: 1px solid #d5d9e2;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.doc-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+.doc-header-brand { display: flex; align-items: center; gap: 12px; }
+.doc-logo {
+  width: 64px; height: 40px; object-fit: contain;
+  border: 1px solid #e2e5ec; border-radius: 8px; padding: 3px; background: #fff;
+}
+.doc-company { font-family: var(--font-display); font-size: 17px; font-weight: 800; color: #0f172a; line-height: 1.2; }
+/* Always the darker ramp — the document is white paper in both themes. */
+.doc-company-name {
+  background: var(--brand-gradient-ink);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  font-weight: 800;
+}
+.doc-company-suffix { color: #64748b; font-weight: 600; font-size: 13px; }
+.doc-company-sub { font-size: 11px; color: #64748b; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 2px; }
+.doc-header-ref { text-align: right; min-width: 190px; }
+.doc-ref-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #64748b; }
+.doc-ref-value { font-family: var(--font-display); font-size: 20px; font-weight: 800; color: #b91c1c; letter-spacing: 0.02em; }
+
+/* The brand's one loud gesture on an otherwise sober paper document.
+   `print-color-adjust: exact` keeps the bar from dropping out when the browser
+   strips backgrounds for print — without it the title prints as white on white. */
+.doc-title {
+  font-family: var(--font-display);
+  font-size: 18px; font-weight: 800; letter-spacing: 0.15em;
+  text-align: center; color: #fff;
+  text-transform: uppercase;
+  background: var(--brand-gradient);
+  margin: 16px 0 18px; padding: 10px 20px;
+  border: none; border-radius: var(--radius);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.doc-subtitle {
+  display: block;
+  font-size: 10.5px; font-weight: 600; letter-spacing: 0.18em;
+  color: rgba(255,255,255,0.85); margin-top: 5px;
+}
+
+.doc-field { display: flex; flex-direction: column; gap: 3px; }
+.doc-field-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #475569; }
+.doc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 20px; margin-bottom: 18px; }
+.doc-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 28px; }
+.doc-panel { border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px; }
+.doc-panel-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #0f172a; margin-bottom: 10px; }
+
+.doc-paper .doc-input,
+.doc-paper select.doc-input,
+.doc-paper textarea.doc-input {
+  width: 100%;
+  background: transparent;
+  color: #111827;
+  border: none;
+  border-bottom: 1px solid #94a3b8;
+  border-radius: 0;
+  padding: 4px 2px;
+  font-size: 12.5px;
+  font-family: var(--font-body);
+}
+.doc-paper .doc-input:focus { outline: none; border-bottom-color: var(--accent); }
+.doc-paper .doc-input:disabled,
+.doc-paper .doc-input[readonly] { color: #111827; opacity: 1; cursor: default; }
+.doc-paper select.doc-input option { background: #fff; color: #111827; }
+.doc-paper textarea.doc-input {
+  border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 10px;
+  resize: vertical; min-height: 62px;
+}
+
+/* Line items table */
+.doc-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.doc-table thead th {
+  background: #eef2f7; color: #0f172a;
+  border: 1px solid #94a3b8;
+  padding: 6px 6px;
+  font-size: 10.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.03em;
+  text-align: center;
+}
+.doc-table tbody td {
+  border: 1px solid #94a3b8;
+  padding: 0; height: 30px;
+  color: #111827; font-size: 12px;
+}
+.doc-table tbody tr { border: none; }
+.doc-table tbody tr:hover { background: transparent; }
+.doc-table tbody td.doc-cell-num { text-align: center; font-size: 11px; color: #475569; padding: 0 4px; }
+.doc-table .doc-input { border: none; padding: 5px 7px; }
+.doc-table .doc-input:focus { background: #eff6ff; }
+.doc-table tfoot td {
+  border: 1px solid #94a3b8;
+  background: #eef2f7;
+  padding: 7px 8px;
+  font-size: 12px; font-weight: 800; color: #0f172a;
+}
+.doc-row-remove {
+  background: none; border: none; color: #cbd5e1;
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; padding: 4px 0;
+}
+.doc-row-remove:hover { color: var(--red); }
+
+/* Signature footer */
+.doc-signatures { display: grid; gap: 26px; margin-top: 30px; }
+.doc-sign-line { border-top: 1px solid #334155; padding-top: 6px; }
+.doc-sign-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #334155; }
+.doc-sign-hint { font-size: 10px; color: #94a3b8; margin-top: 1px; }
+
+/* Status badges scoped to documents (readable on white paper) */
+.doc-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 99px;
+  font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+}
+
+/* `.hide-on-print` / `.stock-available-col` are inert until the print block
+   below drops them. `.print-only-cell` is the opposite: the table-footer cell
+   carrying the narrower colSpan the printed table needs. */
+.print-only-cell { display: none; }
+
+/* ── The paper rendering of a document ───────────────────────────────────── */
+/* Rendered alongside the editor and hidden on screen; the Preview toggle and
+   the printer are the two things that reveal it. */
+.print-document {
+  display: none;
+  background: #fff;
+  color: #1a1a3e;
+  font-family: var(--font-body);
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 30px 34px 24px;
+  border: 1px solid #d5d9e2;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.print-document.is-preview { display: block; }
+
+/* The navy title bar, the accent stripes and the table head are white text on
+   a dark fill. Browsers strip backgrounds for print by default, which would
+   leave those printing white-on-white — so they opt back in explicitly. */
+.print-doc-ink,
+.print-doc-tint,
+.print-doc-zebra {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Print: only the document survives */
+@media print {
+  .sidebar, .nav, .no-print { display: none !important; }
+  .hide-on-print, .stock-available-col { display: none !important; }
+  .print-only-cell { display: table-cell !important; }
+  .print-doc { width: 100%; }
+  body { background: white; }
+
+  /* Gradient-clipped text relies on a painted background. Printers routinely
+     drop those, which would render the heading invisible rather than merely
+     unbranded, so it falls back to solid ink. */
+  .brand-gradient-text,
+  .doc-company-name {
+    background: none !important;
+    -webkit-text-fill-color: #1a1033 !important;
+    color: #1a1033 !important;
+  }
+  .doc-company-name { -webkit-text-fill-color: #6b2fd9 !important; color: #6b2fd9 !important; }
+
+  html, body, #root { height: auto; background: #fff; }
+  .app-shell { display: block; height: auto; overflow: visible; }
+  .main-content { display: block; overflow: visible; background: #fff; }
+  .page { padding: 0; }
+  .doc-paper {
+    max-width: none; margin: 0; padding: 0;
+    border: none; border-radius: 0; box-shadow: none;
+  }
+  .doc-paper .doc-input { border-bottom-color: #475569; }
+  .doc-table { page-break-inside: auto; }
+  .doc-table tr { page-break-inside: avoid; }
+  .doc-signatures { page-break-inside: avoid; }
+
+  /* The editor is screen-only; the paper rendering takes its place. */
+  .print-document {
+    display: block !important;
+    max-width: none; margin: 0; padding: 0;
+    border: none; border-radius: 0; box-shadow: none;
+  }
+  .print-document table { page-break-inside: auto; }
+  .print-document tr { page-break-inside: avoid; }
+
+  @page { size: A4 portrait; margin: 12mm; }
+}
